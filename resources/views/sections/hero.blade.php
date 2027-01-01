@@ -11,14 +11,13 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
             <!-- =================================================
                  KOLOM KIRI
             ================================================== -->
 
-            <div class="lg:col-span-7">
+            <div class="lg:col-span-7 xl:col-span-6">
 
                 <div class="inline-flex items-center gap-2.5 bg-glacial-sky/60 dark:bg-teal-waters/70 border border-teal-waters/15 dark:border-glacial-sky/30 text-teal-waters dark:text-spring-meadow text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-6 shadow-sm">
 
@@ -77,40 +76,50 @@
                 </h1>
 
 
-                <!-- DESCRIPTION -->
+                <!-- DESCRIPTION (+ OJAK HP & LAYAR SEDANG di sampingnya) -->
 
-                <p class="mt-1 sm:-mt-2 text-base sm:text-lg text-teal-waters/85 dark:text-morning-mist/85 leading-relaxed max-w-2xl">
+                <div class="mt-1 sm:-mt-2 flex items-center gap-1 sm:gap-4">
+
+                    <p class="flex-1 min-w-0 text-[13px] sm:text-lg text-teal-waters/85 dark:text-morning-mist/85 leading-relaxed max-w-2xl">
 
                     Kegiatan edukatif, informatif, dan inspiratif untuk mengenal Politeknik Negeri Jakarta sebagai institusi pendidikan tinggi vokasi mulai dari 7 jurusan unggulan, jalur masuk, beasiswa, hingga prospek karier.
 
                 </p>
+
+                    <div class="xl:hidden relative shrink-0 w-32 sm:w-44 -mr-2 pointer-events-none select-none animate-float">
+                        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full bg-gradient-to-tr from-spring-meadow/70 via-glacial-sky/60 to-transparent blur-2xl -z-10"></div>
+                        <img
+                            src="{{ asset('images/ojakdefcad.png') }}"
+                            alt="Ojak Open House PNJ 2027"
+                            class="w-full h-auto object-contain drop-shadow-[0_6px_12px_rgba(32,70,84,0.18)]"
+                        >
+                    </div>
+
+                </div>
 
 
                 <!-- =================================================
                      PILL INFO TANGGAL & LOKASI
                 ================================================== -->
 
-                <div class="mt-7 flex flex-wrap gap-3.5 text-xs sm:text-sm font-semibold text-teal-waters dark:text-morning-mist">
+                <div class="mt-7 flex items-end justify-between gap-2">
+                    <div class="flex flex-wrap xl:flex-nowrap gap-1.5 sm:gap-3.5 xl:gap-2.5 text-[11px] whitespace-nowrap sm:text-sm xl:text-[13px] font-semibold text-teal-waters dark:text-morning-mist flex-1 min-w-0">
 
-                    <div class="liquid-glass card-sheen liquid-glass-hover px-4 py-2.5 rounded-xl flex items-center gap-2">
+                        <div class="liquid-glass card-sheen liquid-glass-hover px-2 sm:px-4 xl:px-3 py-2.5 rounded-xl flex items-center gap-1 sm:gap-2 xl:gap-1.5">
+                            <span>📅</span>
+                            <span class="sm:hidden">27-28 Jan | 08.00-15.00</span>
+                            <span class="hidden sm:inline">27 - 28 Januari | 08.00-15.00 WIB</span>
+                        </div>
 
-                        <span>📅</span>
-
-                        <span>27 - 28 Januari | 08.00-15.00 WIB</span>
-
-                    </div>
-
-
-                    <div class="liquid-glass dark:bg-teal-waters/60 border border-teal-waters/15 dark:border-glacial-sky/30 card-sheen liquid-glass-hover px-4 py-2.5 rounded-xl flex items-center gap-2">
-
-                        <span>📍</span>
-
-                        <span>Auditorium Perpustakaan PNJ, Depok</span>
+                        <div class="liquid-glass dark:bg-teal-waters/60 border border-teal-waters/15 dark:border-glacial-sky/30 card-sheen liquid-glass-hover px-2 sm:px-4 xl:px-3 py-2.5 rounded-xl flex items-center gap-1 sm:gap-2 xl:gap-1.5">
+                            <span>📍</span>
+                            <span class="sm:hidden">Perpustakaan PNJ</span>
+                            <span class="hidden sm:inline">Auditorium Perpustakaan PNJ, Depok</span>
+                        </div>
 
                     </div>
 
                 </div>
-
 
                 <!-- =================================================
                      CTA BUTTONS
@@ -136,7 +145,7 @@
 
                     <a
                         href="#jurusan"
-                        class="inline-flex btn-smooth card-sheen justify-center items-center gap-2 bg-glacial-sky dark:bg-teal-waters/70 text-teal-waters dark:text-morning-mist border border-teal-waters/15 dark:border-glacial-sky/30 hover:bg-glacial-sky/85 dark:hover:bg-teal-waters font-extrabold px-7 py-4 rounded-xl shadow-sm hover:shadow-md"
+                        class="inline-flex btn-smooth card-sheen justify-center items-center gap-2 liquid-glass dark:bg-teal-waters/70 text-teal-waters dark:text-morning-mist border border-teal-waters/15 dark:border-glacial-sky/30 hover:bg-glacial-sky/85 dark:hover:bg-teal-waters font-extrabold px-7 py-4 rounded-xl shadow-sm hover:shadow-md"
                     >
 
                         <span>Eksplorasi 7 Jurusan</span>
@@ -149,12 +158,28 @@
 
 
             <!-- =================================================
-                 KOLOM KANAN: EXPERIENCE HUB
+                 KOLOM KANAN: OJAK DESKTOP + EXPERIENCE HUB
             ================================================== -->
 
-            <div class="lg:col-span-5 relative animate-float">
+            <div class="lg:col-span-5 xl:col-span-6 relative xl:pl-[150px]">
 
-                <div class="liquid-glass rounded-3xl p-6 sm:p-8 relative overflow-hidden border-2 border-teal-waters/15 dark:border-glacial-sky/25 shadow-[4px_4px_0px_#A9E0F1] dark:shadow-[4px_4px_0px_rgba(169,224,241,0.22)]">
+                <!-- OJAK DESKTOP (punya ruang sendiri di kiri kartu) -->
+                <div class="hidden xl:block pointer-events-none select-none absolute -left-6 bottom-0 w-[210px] z-30 animate-float">
+
+                    <!-- Soft glow di belakang Ojak -->
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-40 rounded-full bg-gradient-to-tr from-spring-meadow/70 via-glacial-sky/60 to-transparent blur-2xl -z-10"></div>
+
+                    <!-- Bayangan pijakan di bawah kaki Ojak -->
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-28 h-4 rounded-full bg-teal-waters/15 dark:bg-black/35 blur-md -z-10"></div>
+
+                    <img
+                        src="{{ asset('images/ojakdefcad.png') }}"
+                        alt="Ojak Open House PNJ 2027"
+                        class="relative z-10 w-full h-auto object-contain drop-shadow-[0_10px_18px_rgba(32,70,84,0.18)]"
+                    >
+                </div>
+
+                <div class="animate-float liquid-glass rounded-3xl p-6 sm:p-8 xl:p-7 relative overflow-hidden border-2 border-teal-waters/15 dark:border-glacial-sky/25 shadow-[4px_4px_0px_#A9E0F1] dark:shadow-[4px_4px_0px_rgba(169,224,241,0.22)]">
 
 
                     <div class="flex items-center justify-between gap-2">
@@ -174,10 +199,8 @@
                     </div>
 
 
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-teal-waters dark:text-morning-mist mt-3 leading-snug">
-
-                        Satu Hari Merasakan Ekosistem Kampus Vokasi Masa Depan
-
+                    <h2 class="text-[17px] sm:text-2xl font-extrabold text-teal-waters dark:text-morning-mist mt-3 leading-snug tracking-tight">
+                        Satu Hari Merasakan Ekosistem <br class="sm:hidden"> Kampus Vokasi Masa Depan
                     </h2>
 
 

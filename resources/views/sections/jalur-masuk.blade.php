@@ -1,12 +1,8 @@
 <!-- =========================================================
-     5. INFORMASI JALUR MASUK (Tri-Color Glass + Border Biru Navbar)
+     5. INFORMASI JALUR MASUK (Clean Dark Mode & Glass Light Mode)
 ========================================================= -->
 <section id="jalur-masuk" class="reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-    <div class="relative rounded-[2rem] p-6 sm:p-10 lg:p-12 overflow-hidden bg-white/45 dark:bg-[#0B231F]/60 backdrop-blur-2xl border border-white/80 dark:border-[#A9E0F1]/60 shadow-[0_20px_50px_rgba(15,61,54,0.09)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(169,224,241,0.25)]">
-
-        <!-- Ambient Gradient Orbs (3 Warna: Ijo Tua, Biru Muda, Ijo Muda) -->
-        <div class="pointer-events-none absolute -top-24 -left-20 w-80 h-80 rounded-full bg-gradient-to-br from-[#0F3D36]/30 via-[#A9E0F1]/45 to-[#CAFFA6]/40 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 -right-20 w-80 h-80 rounded-full bg-gradient-to-tl from-[#CAFFA6]/50 via-[#A9E0F1]/45 to-[#1B5E4F]/25 blur-3xl"></div>
+    <div class="relative rounded-[2rem] p-6 sm:p-10 lg:p-12 overflow-hidden bg-white/45 dark:bg-[#0B231F]/40 backdrop-blur-2xl border border-white/80 dark:border-[#A9E0F1]/25 shadow-[0_20px_50px_rgba(15,61,54,0.09)] dark:shadow-none">
 
         <!-- Konten Utama -->
         <div class="relative z-10">

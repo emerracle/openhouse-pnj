@@ -477,6 +477,21 @@
     @include('sections.footer')
 
     <!-- =========================================================
+        TOMBOL HOME / BACK TO TOP (Diam di pojok kanan bawah)
+    ========================================================= -->
+    <button
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        aria-label="Kembali ke atas"
+        title="Kembali ke atas"
+        class="fixed bottom-[96px] right-4 sm:bottom-6 sm:right-6 z-30 w-12 h-12 sm:w-[54px] sm:h-[54px] rounded-full bg-teal-waters dark:bg-spring-meadow text-spring-meadow dark:text-teal-waters border-[3px] border-white/90 dark:border-teal-deep shadow-[4px_4px_0px_#16333E] dark:shadow-[4px_4px_0px_#A9E0F1] flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer"
+    >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V20.25A.75.75 0 006 21h4.5v-5.25a.75.75 0 01.75-.75h1.5a.75.75 0 01.75.75V21H18a.75.75 0 00.75-.75V9.75"/>
+        </svg>
+    </button>
+
+    <!-- =========================================================
         MASCOT OJAK (Floating Circle + Draggable & Snap to Edge)
     ========================================================= -->
     <div
@@ -500,7 +515,8 @@
                 const size = this.getSize();
                 const margin = isMobile ? 16 : 24;
                 this.posX = window.innerWidth - size - margin;
-                this.posY = window.innerHeight - size - (isMobile ? 96 : 24);
+                // Posisi awal tepat di atas tombol Home
+                this.posY = window.innerHeight - size - (isMobile ? 156 : 92);
                 this.side = 'right';
             },
             keepInBounds(snap = false) {

@@ -74,8 +74,8 @@
         <!-- Deskripsi -->
         <div class="lg:col-span-6 order-1 lg:order-2">
             <span class="text-teal-waters/75 dark:text-spring-meadow font-extrabold text-xs uppercase tracking-widest">Tentang Open House PNJ 2027</span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-teal-waters dark:text-morning-mist mt-2 leading-tight">
-                Diselenggarakan PNJ, Dilaksanakan Duta PNJ Batch 6
+            <h2 class="text-[19px] sm:text-4xl font-extrabold text-teal-waters dark:text-morning-mist mt-2 leading-tight tracking-tight">
+                Diselenggarakan PNJ, <br class="sm:hidden"> Dilaksanakan Duta PNJ Batch 6
             </h2>
             <p class="text-teal-waters/85 dark:text-morning-mist/85 mt-4 text-sm sm:text-base leading-relaxed">
                 Open House PNJ 2027 menyajikan informasi menyeluruh mengenai lingkungan akademik Politeknik Negeri Jakarta, mulai dari profil jurusan dan program studi, sistem pendidikan vokasi, jalur penerimaan mahasiswa baru, program beasiswa, fasilitas kampus, hingga prospek karier.

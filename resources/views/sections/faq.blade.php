@@ -59,7 +59,7 @@
     <!-- HEADER -->
     <div class="text-center max-w-2xl mx-auto">
         <h2 class="text-3xl sm:text-4xl font-extrabold text-teal-waters dark:text-morning-mist tracking-tight">
-            Frequently Asked <span class="bg-gradient-to-r from-[#0F3D36] via-[#2B8A7E] to-[#56B870] dark:from-spring-meadow dark:to-glacial-sky bg-clip-text text-transparent">Questions</span>
+            Frequently Asked Questions</span>
         </h2>
         <p class="mt-2.5 text-sm sm:text-base text-teal-waters/75 dark:text-morning-mist/75">
             Jawaban cepat seputar rangkaian acara, pendaftaran, jurusan, hingga lokasi Open House PNJ 2027.

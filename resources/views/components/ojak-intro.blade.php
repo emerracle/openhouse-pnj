@@ -80,8 +80,8 @@
         x-transition:leave-end="opacity-0 scale-95 translate-y-4"
         class="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-white/95 dark:bg-teal-deep/95 border-2 border-teal-waters dark:border-glacial-sky/40 shadow-[0_20px_60px_-15px_rgba(32,70,84,0.45)]"
     >
-        <!-- Garis Aksen Gradasi Atas (Selaras dengan section lain) -->
-        <div class="w-full h-1.5 bg-gradient-to-r from-spring-meadow via-glacial-sky to-teal-waters"></div>
+        <!-- Garis Aksen Gradasi Atas (Rata penuh ujung ke ujung di atas semua panel) -->
+        <div class="absolute top-0 left-0 right-0 z-30 h-1.5 bg-gradient-to-r from-spring-meadow via-glacial-sky to-teal-waters"></div>
 
         <!-- Tombol Lewati (Pojok Kanan Atas) -->
         <button
@@ -95,43 +95,16 @@
             </svg>
         </button>
 
-        <!-- Isi: Stack di Mobile, Menyamping di Desktop -->
-        <div class="grid grid-cols-1 md:grid-cols-12 items-center">
+        <!-- Layout: Mobile (Teks -> Ojak -> Tombol) | Desktop (Ojak Kiri, Teks+Tombol Kanan) -->
+        <div class="flex flex-col md:grid md:grid-cols-12 md:grid-rows-[1fr_auto] items-stretch">
 
-            <!-- Area Gambar Ojak -->
-            <div class="md:col-span-5 relative flex items-end justify-center pt-8 pb-2 md:py-8 px-6 bg-gradient-to-b from-glacial-sky/45 via-spring-meadow/20 to-transparent md:bg-gradient-to-br md:from-glacial-sky/50 md:to-spring-meadow/30 dark:from-teal-waters/60 dark:to-teal-deep/40">
-                <!-- Glow lingkaran belakang Ojak -->
-                <div class="w-44 h-44 sm:w-52 sm:h-52 md:w-56 md:h-56 rounded-full bg-white/70 dark:bg-teal-waters/50 border-2 border-teal-waters/10 dark:border-glacial-sky/20 flex items-center justify-center p-3 shadow-inner overflow-hidden">
-                    <template x-for="(item, idx) in steps" :key="idx">
-                        <img
-                            x-show="step === idx"
-                            x-transition:enter="transition ease-out duration-300"
-                            x-transition:enter-start="opacity-0 scale-90 translate-y-2"
-                            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
-                            :src="item.img"
-                            :alt="item.title"
-                            class="w-full h-full object-contain drop-shadow-md select-none"
-                            draggable="false"
-                        >
-                    </template>
-                </div>
-            </div>
-
-            <!-- Area Dialog & Navigasi -->
-            <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between min-h-[260px] md:min-h-[320px]">
-                <div>
-                    <!-- Badge Step -->
-                    <!-- <span
-                        class="inline-flex items-center gap-2 bg-glacial-sky/75 dark:bg-glacial-sky/20 border border-teal-waters/10 dark:border-glacial-sky/30 text-teal-waters dark:text-glacial-sky font-extrabold text-[11px] uppercase tracking-wider px-3 py-1 rounded-full"
-                    >
-                        <span class="w-1.5 h-1.5 rounded-full bg-teal-waters dark:bg-spring-meadow"></span>
-                        <span x-text="steps[step].badge"></span>
-                    </span> -->
-
+            <!-- 1. Area Teks (Mobile: paling atas | Desktop: kanan atas) -->
+            <div class="order-1 md:col-start-6 md:col-span-7 md:row-start-1 p-6 pb-2 sm:p-8 sm:pb-4 md:pt-12 md:pb-4">
+                <div class="pt-6 md:pt-0">
                     <!-- Judul -->
                     <h2
                         x-text="steps[step].title"
-                        class="text-xl sm:text-2xl font-extrabold text-teal-waters dark:text-morning-mist mt-3 leading-snug"
+                        class="text-xl sm:text-2xl font-extrabold text-teal-waters dark:text-morning-mist leading-snug"
                     ></h2>
 
                     <!-- Deskripsi Singkat -->
@@ -140,46 +113,64 @@
                         class="text-sm sm:text-[15px] text-teal-waters/80 dark:text-morning-mist/80 mt-2.5 leading-relaxed"
                     ></p>
                 </div>
+            </div>
 
-                <!-- Baris Bawah: Indikator Dots + Tombol -->
-                <div class="mt-7 pt-5 border-t border-teal-waters/10 dark:border-glacial-sky/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <!-- Dots Indikator (Bisa diklik langsung) -->
-                    <div class="flex items-center justify-center sm:justify-start gap-2">
-                        <template x-for="(item, idx) in steps" :key="'dot-' + idx">
-                            <button
-                                type="button"
-                                @click="step = idx"
-                                :aria-label="'Ke langkah ' + (idx + 1)"
-                                :class="step === idx
-                                    ? 'w-7 bg-teal-waters dark:bg-spring-meadow'
-                                    : 'w-2 bg-teal-waters/25 dark:bg-glacial-sky/30 hover:bg-teal-waters/50'"
-                                class="h-2 rounded-full transition-all duration-300"
-                            ></button>
-                        </template>
-                    </div>
-
-                    <!-- Tombol Kembali & Lanjut / Masuk -->
-                    <div class="flex items-center justify-end gap-2.5 w-full sm:w-auto">
-                        <button
-                            x-show="step > 0"
-                            @click="prev()"
-                            type="button"
-                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-teal-waters dark:text-morning-mist bg-morning-mist/80 dark:bg-teal-waters/60 border border-teal-waters/15 dark:border-glacial-sky/25 hover:border-teal-waters/40 transition-all"
+            <!-- 2. Area Gambar Ojak (Mobile: tengah, setengah badan | Desktop: kiri full tinggi) -->
+            <div class="order-2 md:col-start-1 md:col-span-5 md:row-start-1 md:row-span-2 relative flex items-end justify-center pt-2 md:py-6 px-4 md:px-6 overflow-hidden bg-gradient-to-t from-glacial-sky/45 via-spring-meadow/20 to-transparent md:bg-gradient-to-br md:from-glacial-sky/50 md:to-spring-meadow/30 dark:from-teal-waters/60 dark:to-teal-deep/40">
+                <div class="w-56 h-48 sm:w-64 sm:h-52 md:w-full md:h-[320px] flex items-end justify-center overflow-hidden">
+                    <template x-for="(item, idx) in steps" :key="idx">
+                        <img
+                            x-show="step === idx"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 scale-95 translate-y-3"
+                            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                            :src="item.img"
+                            :alt="item.title"
+                            class="w-full h-full object-cover object-top scale-110 translate-y-6 md:object-contain md:object-center md:scale-105 md:translate-y-0 drop-shadow-xl select-none"
+                            draggable="false"
                         >
-                            Kembali
-                        </button>
+                    </template>
+                </div>
+            </div>
 
+            <!-- 3. Area Navigasi & Tombol (Mobile: paling bawah di bawah Ojak | Desktop: kanan bawah) -->
+            <div class="order-3 md:col-start-6 md:col-span-7 md:row-start-2 px-6 pb-6 pt-4 sm:px-8 sm:pb-8 border-t border-teal-waters/10 dark:border-glacial-sky/15 bg-white/95 dark:bg-teal-deep/95 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <!-- Dots Indikator (Bisa diklik langsung) -->
+                <div class="flex items-center justify-center sm:justify-start gap-2">
+                    <template x-for="(item, idx) in steps" :key="'dot-' + idx">
                         <button
-                            @click="next()"
                             type="button"
-                            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-waters dark:bg-spring-meadow text-spring-meadow dark:text-teal-waters shadow-sm hover:opacity-95 active:scale-95 transition-all"
-                        >
-                            <span x-text="step === steps.length - 1 ? 'Masuk ke Web' : 'Lanjut'"></span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                            </svg>
-                        </button>
-                    </div>
+                            @click="step = idx"
+                            :aria-label="'Ke langkah ' + (idx + 1)"
+                            :class="step === idx
+                                ? 'w-7 bg-teal-waters dark:bg-spring-meadow'
+                                : 'w-2 bg-teal-waters/25 dark:bg-glacial-sky/30 hover:bg-teal-waters/50'"
+                            class="h-2 rounded-full transition-all duration-300"
+                        ></button>
+                    </template>
+                </div>
+
+                <!-- Tombol Kembali & Lanjut / Masuk -->
+                <div class="flex items-center justify-end gap-2.5 w-full sm:w-auto">
+                    <button
+                        x-show="step > 0"
+                        @click="prev()"
+                        type="button"
+                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-teal-waters dark:text-morning-mist bg-morning-mist/80 dark:bg-teal-waters/60 border border-teal-waters/15 dark:border-glacial-sky/25 hover:border-teal-waters/40 transition-all"
+                    >
+                        Kembali
+                    </button>
+
+                    <button
+                        @click="next()"
+                        type="button"
+                        class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-waters dark:bg-spring-meadow text-spring-meadow dark:text-teal-waters shadow-sm hover:opacity-95 active:scale-95 transition-all"
+                    >
+                        <span x-text="step === steps.length - 1 ? 'Masuk ke Web' : 'Lanjut'"></span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
 

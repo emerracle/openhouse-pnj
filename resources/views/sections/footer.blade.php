@@ -1,6 +1,6 @@
 <!-- =========================================================
      FOOTER OPEN HOUSE PNJ
-     Interactive Particle Logo (Magnetic Pull)
+     Interactive Morphing Particle Logo (PNJ -> Duta PNJ -> Palaojak)
 ========================================================= -->
 
 <footer class="relative w-full mt-24 overflow-hidden rounded-t-[2rem]
@@ -23,20 +23,19 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
             <!-- =================================================
-                 KOLOM 1: INTERACTIVE PNJ LOGO
+                 KOLOM 1: INTERACTIVE MORPHING LOGO (TANPA GRID)
             ================================================== -->
             <div class="lg:col-span-4 flex items-center justify-center lg:pt-2">
                 <div class="relative w-full max-w-[300px] aspect-square">
-                    <!-- Decorative Grid -->
-                    <div class="absolute inset-0 opacity-20 pointer-events-none"
-                         style="background-image: linear-gradient(#1685ad 1px, transparent 1px), linear-gradient(90deg, #1685ad 1px, transparent 1px); background-size: 25px 25px;">
-                    </div>
-
-                    <!-- Interactive Canvas -->
+                    <!-- Interactive Canvas (Urutan: PNJ -> Duta PNJ -> Palaojak) -->
                     <canvas
                         id="pnjParticleCanvas"
-                        data-image="{{ asset('images/PNJ.png') }}"
-                        aria-label="Logo interaktif Politeknik Negeri Jakarta"
+                        data-images='@json([
+                            asset("images/PNJ.png"),
+                            asset("images/dutapnj.png"),
+                            asset("images/palaojak.png")
+                        ])'
+                        aria-label="Logo interaktif Open House PNJ"
                         class="relative z-10 w-full h-full touch-none cursor-crosshair">
                     </canvas>
                 </div>
@@ -96,12 +95,12 @@
                    target="_blank"
                    rel="noopener noreferrer"
                    class="group flex items-center gap-3 p-3 rounded-2xl bg-white/85 dark:bg-teal-waters/55 border border-teal-waters/15 dark:border-glacial-sky/25 hover:border-teal-waters/40 dark:hover:border-spring-meadow/50 hover:-translate-y-0.5 transition-all duration-300 shadow-sm">
-                    <div class="w-9 h-9 rounded-xl bg-spring-meadow text-teal-waters flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle>
-                        </svg>
+                    <div class="w-9 h-9 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                        <img
+                            src="{{ asset('images/ig.webp') }}"
+                            alt="Instagram Duta PNJ"
+                            class="w-7 h-7 object-contain"
+                        >
                     </div>
                     <div class="min-w-0">
                         <span class="block text-xs font-extrabold text-teal-waters dark:text-morning-mist truncate">
@@ -118,12 +117,12 @@
                    target="_blank"
                    rel="noopener noreferrer"
                    class="group flex items-center gap-3 p-3 rounded-2xl bg-white/85 dark:bg-teal-waters/55 border border-teal-waters/15 dark:border-glacial-sky/25 hover:border-teal-waters/40 dark:hover:border-glacial-sky/50 hover:-translate-y-0.5 transition-all duration-300 shadow-sm">
-                    <div class="w-9 h-9 rounded-xl bg-glacial-sky text-teal-waters flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle>
-                        </svg>
+                    <div class="w-9 h-9 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                        <img
+                            src="{{ asset('images/ig.webp') }}"
+                            alt="Instagram Resmi PNJ"
+                            class="w-7 h-7 object-contain"
+                        >
                     </div>
                     <div class="min-w-0">
                         <span class="block text-xs font-extrabold text-teal-waters dark:text-morning-mist truncate">
@@ -187,110 +186,150 @@
 
 
 <!-- =========================================================
-     JAVASCRIPT: HIGH DENSITY PNJ PARTICLE ANIMATION
-     Effect: Magnetic Pull (Tarik Menuju Kursor)
+     JAVASCRIPT: HIGH DENSITY MORPHING PARTICLE LOGO (7 DETIK)
+     Urutan: PNJ -> Duta PNJ -> Palaojak -> PNJ
+     Effect: Magnetic Pull + Burst Morph Transition
 ========================================================= -->
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-
     const canvas = document.getElementById('pnjParticleCanvas');
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d', {
-        alpha: true
-    });
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    const image = new Image();
-    image.src = canvas.dataset.image;
+    let imageSources = [];
+    try {
+        imageSources = JSON.parse(canvas.dataset.images || '[]');
+    } catch (e) {
+        console.error('Format data-images tidak valid:', e);
+        return;
+    }
 
-    // Animation Configuration
+    if (!imageSources.length) return;
+
+    // Konfigurasi
     const SIZE = 480;
-
-    // Smaller step = more detailed logo
     const STEP = 2;
-    const PARTICLE_SIZE = 2;
+    const PARTICLE_SIZE = 2.2;    // Balikin ke 2.2 biar partikelnya rapi & nggak mbleber
     const RADIUS = 95;
+    const SWITCH_INTERVAL = 7000; // Ganti logo setiap 7 detik
+
+    canvas.width = SIZE;
+    canvas.height = SIZE;
 
     let particles = [];
+    let logoDataList = []; // Menyimpan titik partikel + canvas gambar asli yang tajam
+    let currentIndex = 0;
+
     let pointer = {
         x: -1000,
         y: -1000,
         active: false
     };
-    let animationFrame = null;
-
-    canvas.width = SIZE;
-    canvas.height = SIZE;
 
     // =====================================================
-    // CREATE PARTICLES FROM ORIGINAL PNJ IMAGE
+    // EKSTRAK TITIK PARTIKEL + SIMPAN GAMBAR ASLI (TAJAM)
     // =====================================================
-    function createParticles() {
+    function extractLogoData(img) {
         const tempCanvas = document.createElement('canvas');
         tempCanvas.width = SIZE;
         tempCanvas.height = SIZE;
 
-        const tempCtx = tempCanvas.getContext('2d', {
-            willReadFrequently: true
-        });
+        const tempCtx = tempCanvas.getContext('2d', { willReadFrequently: true });
 
-        const scale = Math.min(
-            440 / image.width,
-            440 / image.height
-        );
-
-        const width = image.width * scale;
-        const height = image.height * scale;
+        const scale = Math.min(430 / img.width, 430 / img.height);
+        const width = img.width * scale;
+        const height = img.height * scale;
         const offsetX = (SIZE - width) / 2;
         const offsetY = (SIZE - height) / 2;
 
         tempCtx.clearRect(0, 0, SIZE, SIZE);
-        tempCtx.drawImage(image, offsetX, offsetY, width, height);
+        tempCtx.drawImage(img, offsetX, offsetY, width, height);
 
         const imageData = tempCtx.getImageData(0, 0, SIZE, SIZE);
         const data = imageData.data;
 
-        particles = [];
-
+        const points = [];
         for (let y = 0; y < SIZE; y += STEP) {
             for (let x = 0; x < SIZE; x += STEP) {
                 const index = (y * SIZE + x) * 4;
                 const alpha = data[index + 3];
-
-                // Skip transparent areas
                 if (alpha < 60) continue;
 
-                const red = data[index];
-                const green = data[index + 1];
-                const blue = data[index + 2];
-
-                particles.push({
-                    x: x,
-                    y: y,
-                    originX: x,
-                    originY: y,
-                    vx: 0,
-                    vy: 0,
-                    color: `rgba(${red}, ${green}, ${blue}, ${alpha / 255})`
+                points.push({
+                    x,
+                    y,
+                    color: `rgba(${data[index]}, ${data[index + 1]}, ${data[index + 2]}, ${alpha / 255})`
                 });
+            }
+        }
+
+        return {
+            points,
+            sourceCanvas: tempCanvas // Simpan gambar asli untuk tampilan 100% tajam
+        };
+    }
+
+    // =====================================================
+    // MORPH PARTIKEL KE LOGO BERIKUTNYA
+    // =====================================================
+    function morphTo(index) {
+        const targets = logoDataList[index].points;
+        if (!targets || !targets.length) return;
+
+        const shuffled = targets.slice().sort(() => Math.random() - 0.5);
+        const maxCount = Math.max(particles.length, shuffled.length);
+
+        while (particles.length < maxCount) {
+            particles.push({
+                x: SIZE / 2 + (Math.random() - 0.5) * 180,
+                y: SIZE / 2 + (Math.random() - 0.5) * 180,
+                originX: SIZE / 2,
+                originY: SIZE / 2,
+                vx: (Math.random() - 0.5) * 10,
+                vy: (Math.random() - 0.5) * 10,
+                color: 'rgba(169, 224, 241, 0)',
+                active: true
+            });
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (i < shuffled.length) {
+                const t = shuffled[i];
+                p.originX = t.x;
+                p.originY = t.y;
+                p.color = t.color;
+                p.active = true;
+
+                const angle = Math.random() * Math.PI * 2;
+                const burst = 4 + Math.random() * 8;
+                p.vx += Math.cos(angle) * burst;
+                p.vy += Math.sin(angle) * burst;
+            } else {
+                p.originX = SIZE / 2 + (Math.random() - 0.5) * SIZE;
+                p.originY = SIZE / 2 + (Math.random() - 0.5) * SIZE;
+                p.active = false;
             }
         }
     }
 
     // =====================================================
-    // ANIMATION LOOP (MAGNETIC PULL)
+    // ANIMATION LOOP (TAJAM SAAT DIAM, PARTIKEL SAAT GERAK)
     // =====================================================
     function animate() {
         ctx.clearRect(0, 0, SIZE, SIZE);
 
-        particles.forEach(particle => {
+        let movingCount = 0;
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const particle = particles[i];
             const dx = pointer.x - particle.x;
             const dy = pointer.y - particle.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
 
-            // Cursor / Touch Magnetic Pull
             if (pointer.active && distance < RADIUS && distance > 1) {
                 const force = (RADIUS - distance) / RADIUS;
                 const angle = Math.atan2(dy, dx);
@@ -300,24 +339,37 @@ document.addEventListener('DOMContentLoaded', () => {
                 particle.vy += Math.sin(angle) * pull;
             }
 
-            // Return to Original Position
             particle.vx += (particle.originX - particle.x) * 0.065;
             particle.vy += (particle.originY - particle.y) * 0.065;
 
-            // Friction
             particle.vx *= 0.82;
             particle.vy *= 0.82;
 
-            // Update Position
             particle.x += particle.vx;
             particle.y += particle.vy;
 
-            // Draw Particle
-            ctx.fillStyle = particle.color;
-            ctx.fillRect(particle.x, particle.y, PARTICLE_SIZE, PARTICLE_SIZE);
-        });
+            if (
+                particle.active &&
+                (Math.abs(particle.x - particle.originX) > 0.6 ||
+                 Math.abs(particle.y - particle.originY) > 0.6)
+            ) {
+                movingCount++;
+            }
+        }
 
-        animationFrame = requestAnimationFrame(animate);
+        // Kalau kursor tidak aktif & semua partikel sudah diam di tempat -> tampilkan gambar asli 100% tajam
+        if (!pointer.active && movingCount === 0) {
+            ctx.drawImage(logoDataList[currentIndex].sourceCanvas, 0, 0);
+        } else {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const particle = particles[i];
+                if (!particle.active) continue;
+                ctx.fillStyle = particle.color;
+                ctx.fillRect(particle.x, particle.y, PARTICLE_SIZE, PARTICLE_SIZE);
+            }
+        }
+
+        requestAnimationFrame(animate);
     }
 
     // =====================================================
@@ -333,9 +385,6 @@ document.addEventListener('DOMContentLoaded', () => {
         pointer.active = true;
     }
 
-    // =====================================================
-    // MOUSE & TOUCH EVENTS
-    // =====================================================
     canvas.addEventListener('pointermove', updatePointer);
     canvas.addEventListener('pointerdown', updatePointer);
     canvas.addEventListener('pointerleave', () => { pointer.active = false; });
@@ -343,16 +392,41 @@ document.addEventListener('DOMContentLoaded', () => {
     canvas.addEventListener('pointercancel', () => { pointer.active = false; });
 
     // =====================================================
-    // INITIALIZE PARTICLES
+    // PRELOAD SEMUA GAMBAR & MULAI LOOPING
     // =====================================================
-    image.onload = () => {
-        createParticles();
+    Promise.all(
+        imageSources.map(src => new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(extractLogoData(img));
+            img.onerror = () => {
+                console.warn('Gambar gagal dimuat:', src);
+                resolve(null);
+            };
+            img.src = src;
+        }))
+    ).then((results) => {
+        logoDataList = results.filter(item => item && item.points.length > 0);
+        if (!logoDataList.length) return;
+
+        particles = logoDataList[0].points.map(pt => ({
+            x: pt.x,
+            y: pt.y,
+            originX: pt.x,
+            originY: pt.y,
+            vx: 0,
+            vy: 0,
+            color: pt.color,
+            active: true
+        }));
+
         animate();
-    };
 
-    image.onerror = () => {
-        console.error('Logo PNJ gagal dimuat. Pastikan file berada di public/images/PNJ.png');
-    };
-
+        if (logoDataList.length > 1) {
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % logoDataList.length;
+                morphTo(currentIndex);
+            }, SWITCH_INTERVAL);
+        }
+    });
 });
 </script>
