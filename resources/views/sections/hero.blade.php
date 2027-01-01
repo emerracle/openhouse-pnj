@@ -80,13 +80,13 @@
 
                 <div class="mt-1 sm:-mt-2 flex items-center gap-1 sm:gap-4">
 
-                    <p class="flex-1 min-w-0 text-[13px] sm:text-lg text-teal-waters/85 dark:text-morning-mist/85 leading-relaxed max-w-2xl">
+                    <p class="flex-1 min-w-0 text-[14.5px] sm:text-lg text-teal-waters/85 dark:text-morning-mist/85 leading-[1.7] sm:leading-relaxed max-w-2xl">
 
                     Kegiatan edukatif, informatif, dan inspiratif untuk mengenal Politeknik Negeri Jakarta sebagai institusi pendidikan tinggi vokasi mulai dari 7 jurusan unggulan, jalur masuk, beasiswa, hingga prospek karier.
 
                 </p>
 
-                    <div class="xl:hidden relative shrink-0 w-32 sm:w-44 -mr-2 pointer-events-none select-none animate-float">
+                    <div class="xl:hidden relative shrink-0 w-32 sm:w-44 -mr-2 -my-3 pointer-events-none select-none animate-float">
                         <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full bg-gradient-to-tr from-spring-meadow/70 via-glacial-sky/60 to-transparent blur-2xl -z-10"></div>
                         <img
                             src="{{ asset('images/ojakdefcad.png') }}"
@@ -103,7 +103,7 @@
                 ================================================== -->
 
                 <div class="mt-7 flex items-end justify-between gap-2">
-                    <div class="flex flex-wrap xl:flex-nowrap gap-1.5 sm:gap-3.5 xl:gap-2.5 text-[11px] whitespace-nowrap sm:text-sm xl:text-[13px] font-semibold text-teal-waters dark:text-morning-mist flex-1 min-w-0">
+                    <div class="flex flex-wrap justify-center lg:justify-start xl:flex-nowrap gap-1.5 sm:gap-3.5 xl:gap-2.5 text-[11px] whitespace-nowrap sm:text-sm xl:text-[13px] font-semibold text-teal-waters dark:text-morning-mist flex-1 min-w-0">
 
                         <div class="liquid-glass card-sheen liquid-glass-hover px-2 sm:px-4 xl:px-3 py-2.5 rounded-xl flex items-center gap-1 sm:gap-2 xl:gap-1.5">
                             <span>📅</span>
@@ -118,7 +118,6 @@
                         </div>
 
                     </div>
-
                 </div>
 
                 <!-- =================================================
@@ -129,15 +128,16 @@
 
                     <a
                         href="#daftar"
-                        class="inline-flex btn-smooth card-sheen group justify-center items-center gap-2 bg-teal-waters dark:bg-spring-meadow text-spring-meadow dark:text-teal-waters hover:opacity-95 font-extrabold px-7 py-4 rounded-xl shadow-md hover:shadow-lg"
+                        class="relative overflow-hidden inline-flex btn-smooth card-sheen group justify-center items-center gap-2 bg-gradient-to-br from-[#0F3D36] via-[#286B6E] to-[#7CC6B6] border border-white/25 dark:border-[#A9E0F1]/35 text-white hover:opacity-95 font-extrabold px-7 py-4 rounded-xl shadow-[0_10px_25px_rgba(15,61,54,0.22)] hover:shadow-[0_14px_30px_rgba(15,61,54,0.3)]"
                     >
+                        <!-- Efek Glow Biru & Hijau Muda seperti Header SNBT -->
+                        <span class="pointer-events-none absolute -top-5 -right-5 w-20 h-20 rounded-full bg-[#A9E0F1]/45 blur-lg"></span>
+                        <span class="pointer-events-none absolute -bottom-6 -left-3 w-20 h-20 rounded-full bg-[#CAFFA6]/35 blur-lg"></span>
 
-                        <span>Daftar Gratis Sekarang</span>
+                        <span class="relative z-10">Daftar Gratis Sekarang</span>
 
-                        <svg class="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
+                        <svg class="relative z-10 w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-
                         </svg>
 
                     </a>
@@ -403,15 +403,16 @@ document.addEventListener('DOMContentLoaded', function () {
         sourceCtx.strokeText(text, startX, centerY);
 
         // 4. Dark Teal Outline
-        sourceCtx.lineWidth = 18;
-        sourceCtx.strokeStyle = '#204654';
-        sourceCtx.strokeText(text, startX, centerY);
+        // sourceCtx.lineWidth = 18;
+        // sourceCtx.strokeStyle = '#204654';
+        // sourceCtx.strokeText(text, startX, centerY);
 
         // 5. Gradient Fill: Hijau Muda (#CAFFA6) -> Biru Muda (#A9E0F1)
-        const endX = startX + textWidth;
-        const gradient = sourceCtx.createLinearGradient(startX, centerY, endX, centerY);
-        gradient.addColorStop(0, '#CAFFA6'); // Hijau Muda (Spring Meadow)
-        gradient.addColorStop(1, '#A9E0F1'); // Biru Muda (Glacial Sky)
+        const topY = centerY - fontSize * 0.45;
+        const bottomY = centerY + fontSize * 0.45;
+        const gradient = sourceCtx.createLinearGradient(0, topY, 0, bottomY);
+        gradient.addColorStop(0, '#000000'); // Atas: Hitam
+        gradient.addColorStop(1, '#4fc200'); // Bawah: Hijau
 
         sourceCtx.fillStyle = gradient;
         sourceCtx.fillText(text, startX, centerY);
