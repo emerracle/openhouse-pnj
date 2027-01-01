@@ -154,7 +154,7 @@
                     <p class="text-xs text-morning-mist/85 leading-relaxed">
                         Menemukan bug, tampilan berantakan, atau kendala di website ini? Langsung kabari lewat DM Instagram.
                     </p>
-                    <a href="https://www.instagram.com/emerrvin?jplx=dGRxMWdna2Z5YmRi"
+                    <a href="https://www.instagram.com/dutapnj?gwpx=ajVobzd6ZW8xdzk1"
                        target="_blank"
                        rel="noopener noreferrer"
                        class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-glacial-sky text-teal-waters font-extrabold text-xs hover:scale-[1.02] transition-transform duration-200">
