@@ -121,12 +121,12 @@
             <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between min-h-[260px] md:min-h-[320px]">
                 <div>
                     <!-- Badge Step -->
-                    <span
+                    <!-- <span
                         class="inline-flex items-center gap-2 bg-glacial-sky/75 dark:bg-glacial-sky/20 border border-teal-waters/10 dark:border-glacial-sky/30 text-teal-waters dark:text-glacial-sky font-extrabold text-[11px] uppercase tracking-wider px-3 py-1 rounded-full"
                     >
                         <span class="w-1.5 h-1.5 rounded-full bg-teal-waters dark:bg-spring-meadow"></span>
                         <span x-text="steps[step].badge"></span>
-                    </span>
+                    </span> -->
 
                     <!-- Judul -->
                     <h2
