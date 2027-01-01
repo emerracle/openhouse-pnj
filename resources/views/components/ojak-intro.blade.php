@@ -9,31 +9,26 @@
         steps: [
             {
                 img: '{{ asset('images/ojakdef.png') }}',
-                badge: 'Sapaan Pembuka',
                 title: 'Halo! Kenalin, Aku Ojak 👋',
                 text: 'Selamat datang di website resmi Open House PNJ 2027! Sebelum kamu keliling lebih jauh, Ojak bakal nemenin kamu sebentar buat kenalan sama acara ini.'
             },
             {
                 img: '{{ asset('images/ojak1.png') }}',
-                badge: 'Tentang Acara',
                 title: 'Seru-Seruan di Kampus PNJ!',
                 text: 'Di sini kamu bisa dapetin info lengkap seputar kehidupan kampus, fasilitas, dan serunya jadi mahasiswa Politeknik Negeri Jakarta.'
             },
             {
                 img: '{{ asset('images/ojak2.png') }}',
-                badge: 'Eksplorasi Jurusan',
                 title: '7 Jurusan Siap Kamu Kenali',
                 text: 'Masih bingung mau pilih prodi apa? Tenang, nanti kamu bisa cek fokus keilmuan, daftar prodi (D3/D4/S2), sampai prospek kariernya.'
             },
             {
                 img: '{{ asset('images/ojak3.png') }}',
-                badge: 'Info & Jadwal',
                 title: 'Jangan Sampai Ketinggalan!',
                 text: 'Cek juga info jalur masuk, lokasi auditorium, hingga FAQ penting. Rangkaian acara lengkapnya bakal segera diumumkan, ya!'
             },
             {
                 img: '{{ asset('images/ojak4.png') }}',
-                badge: 'Siap Eksplorasi',
                 title: 'Yuk, Langsung Masuk!',
                 text: 'Kalau nanti masih ada yang bikin bingung, tinggal klik atau geser ikon Ojak di pojok layar buat langsung tanya di Instagram @dutapnj.'
             }
